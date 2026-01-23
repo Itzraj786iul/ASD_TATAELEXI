@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../services/api';
 import {
   Container,
   Typography,
@@ -69,7 +70,7 @@ const ScreeningPage = () => {
       };
 
       const response = await axios.post(
-        'http://localhost:5000/api/screenings',
+        `${API_URL}/api/screenings`,
         data,
         config
       );

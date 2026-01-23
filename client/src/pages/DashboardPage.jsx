@@ -1,6 +1,7 @@
 // client/src/pages/DashboardPage.jsx
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import API_URL from '../services/api';
 import {
   Box,
   Button,
@@ -44,7 +45,7 @@ const DashboardPage = () => {
       try {
         const userInfo = JSON.parse(localStorage.getItem('userInfo'));
         const config = { headers: { Authorization: `Bearer ${userInfo.token}` } };
-        const { data } = await axios.get('http://localhost:5000/api/screenings', config);
+        const { data } = await axios.get(`${API_URL}/api/screenings`, config);
         setScreenings(data);
       } catch (err) {
         setError(err.response?.data?.message || 'Failed to fetch screenings');
@@ -75,7 +76,8 @@ const DashboardPage = () => {
   if (error) return <Alert severity="error" sx={{ m: 4 }}>{error}</Alert>;
 
   return (
-    <Box sx={{ width: '100%', p: 3 }}> {/* Use Box instead of Container for full width */}
+    // This Box now controls the padding for the entire page content
+    <Box sx={{ width: '100%', p: 3 }}>
       {/* KPI Cards Section */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         <Grid item xs={12} sm={6} md={3}>

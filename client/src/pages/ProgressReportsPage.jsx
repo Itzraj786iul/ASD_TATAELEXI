@@ -20,7 +20,6 @@ import {
 import { useAuth } from '../context/AuthContext';
 import ScreeningDetailsModal from '../components/ScreeningDetailsModal';
 import { Visibility } from '@mui/icons-material';
-import { visuallyHidden } from '@mui/utils';
 
 const headCells = [
   { id: 'childName', label: "Child's Name" },

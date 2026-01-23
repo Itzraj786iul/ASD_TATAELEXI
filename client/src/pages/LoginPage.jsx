@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext'; // 1. Import useAuth
+import API_URL from '../services/api';
 import {
   Container,
   Typography,
@@ -44,11 +45,7 @@ const LoginPage = () => {
         },
       };
 
-      const { data } = await axios.post(
-        'http://localhost:5000/api/users/login',
-        { email, password },
-        config
-      );
+      const { data } = await axios.post(`${API_URL}/api/users/login`, { email, password }, config);
 
       // 3. On success, call the login function from the context
       login(data);
